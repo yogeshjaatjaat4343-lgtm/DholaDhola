@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080612">
+<title>DholaDhola</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #9d70ff;
+    --cyan: #50e6ff;
+    --white: #f6f4ff;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--white);
+    background: #080612;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #753bff50, transparent 70%);
+    top: -180px;
+    left: -160px;
+    animation: float 8s infinite alternate ease-in-out;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #00cfff30, transparent 70%);
+    bottom: -200px;
+    right: -150px;
+    animation: float 10s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes float {
+    from { transform: translate(0,0); }
+    to { transform: translate(80px,60px); }
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    position: relative;
+    padding: 38px 28px 30px;
+    border-radius: 30px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.09),
+        rgba(255,255,255,.025)
+    );
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow:
+        0 30px 90px #0009,
+        inset 0 1px 1px #ffffff15;
+    backdrop-filter: blur(25px);
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--purple),
+        var(--cyan),
+        transparent
+    );
+    box-shadow: 0 0 25px var(--purple);
+}
+
+.brand {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(
+        90deg,
+        #b39aff,
+        #ffffff,
+        #70eaff
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.brand-line {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #8886a8;
+    margin-top: 10px;
+}
+
+.orb {
+    margin: 35px auto 25px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #a58aff,
+        #4c26a8 55%,
+        #17102e
+    );
+    border: 1px solid #c1aaff70;
+    box-shadow:
+        0 0 25px #855bff65,
+        0 0 65px #6134ff35,
+        inset 0 0 20px #ffffff25;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+.orb svg {
+    width: 42px;
+    height: 42px;
+    stroke: white;
+    fill: none;
+    stroke-width: 1.8;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+h1 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.description {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #9291b0;
+    margin-bottom: 28px;
+}
+
+.input-label {
+    display: block;
+    font-size: 12px;
+    color: #b8b4d2;
+    margin-bottom: 10px;
+}
+
+.password-box {
+    position: relative;
+}
+
+input {
+    width: 100%;
+    height: 58px;
+    border: 1px solid #ffffff18;
+    border-radius: 15px;
+    padding: 0 55px 0 18px;
+    background: #090a17b8;
+    color: white;
+    outline: none;
+    font-size: 15px;
+    transition: .25s;
+}
+
+input:focus {
+    border-color: #9d70ff;
+    box-shadow: 0 0 20px #9d70ff25;
+}
+
+input::placeholder {
+    color: #555675;
+}
+
+.eye {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.eye svg {
+    width: 22px;
+    height: 22px;
+    stroke: #9a97b8;
+    fill: none;
+    stroke-width: 1.8;
+}
+
+.btn {
+    width: 100%;
+    min-height: 58px;
+    border-radius: 15px;
+    margin-top: 17px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    cursor: pointer;
+    transition: .25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.unlock {
+    color: white;
+    border: none;
+    background: linear-gradient(110deg,#7447ed,#a37aff);
+    box-shadow: 0 8px 30px #7e50ff35;
+}
+
+.unlock:hover {
+    box-shadow: 0 8px 35px #9d70ff75;
+    filter: brightness(1.1);
+}
+
+.biometric {
+    background: linear-gradient(145deg,#16192c,#10111e);
+    color: #e9e5ff;
+    border: 1px solid #ffffff18;
+}
+
+.biometric:hover {
+    border-color: #66ddff70;
+    box-shadow: 0 0 25px #50e6ff15;
+}
+
+.btn svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.status {
+    min-height: 22px;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 17px;
+    line-height: 1.6;
+    color: #ff858f;
+}
+
+.video-area {
+    display: none;
+    margin-top: 25px;
+    border-top: 1px solid #ffffff15;
+    padding-top: 25px;
+}
+
+.video-area h2 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+video {
+    width: 100%;
+    border-radius: 15px;
+    background: #000;
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    font-size: 10px;
+    color: #64627e;
+    letter-spacing: 1px;
+}
+
+.footer span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #7e65ff;
+    box-shadow: 0 0 10px #7e65ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<div class="card">
+
+    <div class="brand">DholaDhola</div>
+    <div class="brand-line">PRIVATE VIDEO EXPERIENCE</div>
+
+    <div class="orb">
+        <svg viewBox="0 0 24 24">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            <circle cx="12" cy="15" r="1.5"/>
+            <path d="M12 16.5V18"/>
+        </svg>
+    </div>
+
+    <h1>Welcome Back</h1>
+
+    <p class="description">
+        Your private world awaits.<br>
+        Enter your password to continue.
+    </p>
+
+    <label class="input-label" for="password">
+        ACCESS PASSWORD
+    </label>
+
+    <div class="password-box">
+        <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+        >
+
+        <button class="eye" onclick="togglePassword()"
+                type="button" aria-label="Show or hide password">
+
+            <svg id="eyeIcon" viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        </button>
+    </div>
+
+    <button class="btn unlock" onclick="login()">
+        <svg viewBox="0 0 24 24">
+            <path d="M5 12h14"/>
+            <path d="m13 6 6 6-6 6"/>
+        </svg>
+        UNLOCK VIDEO
+    </button>
+
+    <button class="btn biometric" onclick="biometric()">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 2a8 8 0 0 0-8 8"/>
+            <path d="M20 10a8 8 0 0 0-8-8"/>
+            <path d="M4 14c0 5 3 8 8 8"/>
+            <path d="M20 14c0 3-1 5-3 7"/>
+            <path d="M8 10a4 4 0 0 1 8 0"/>
+            <path d="M8 14c0 3 1 5 4 6"/>
+            <path d="M16 14c0 2-.5 3-1.5 4"/>
+        </svg>
+        FINGERPRINT / FACE ID
+    </button>
+
+    <div class="status" id="status"></div>
+
+    <div class="video-area" id="videoArea">
+        <h2>DholaDhola</h2>
+        <video id="player" controls playsinline>
+            <source id="videoSource" src="" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="footer">
+        <span></span>
+        PRIVATE ACCESS SYSTEM
+        <span></span>
+    </div>
+
+</div>
+</div>
+
+<script>
+const PASSWORD = "DholaDholaDhola@666";
+
+// अपनी Direct MP4 वीडियो लिंक यहाँ डालना
+const VIDEO_URL = "";
+
+function togglePassword() {
+    const input = document.getElementById("password");
+
+    input.type =
+        input.type === "password" ? "text" : "password";
+}
+
+function login() {
+    const entered =
+        document.getElementById("password").value;
+
+    const status =
+        document.getElementById("status");
+
+    document.getElementById("videoArea").style.display = "none";
+
+    if (entered !== PASSWORD) {
+        status.textContent =
+            "❌ Incorrect password. Access denied.";
+        return;
+    }
+
+    if (!VIDEO_URL) {
+        status.textContent =
+            "Password correct. Video URL needs to be configured.";
+        return;
+    }
+
+    status.textContent = "Access granted.";
+
+    document.getElementById("videoSource").src = VIDEO_URL;
+    document.getElementById("player").load();
+
+    document.getElementById("videoArea").style.display = "block";
+}
+
+async function biometric() {
+    document.getElementById("status").textContent =
+        "Secure Passkey registration and server verification required.";
+}
+
+document.getElementById("password").addEventListener("keydown", e => {
+    if (e.key === "Enter") login();
+});
+</script>
+
+</body>
+</html>
