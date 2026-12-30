@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080612">
+<title>DholaDhola</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;background:#080612;color:white;
+ min-height:100vh;padding:22px;
+ background-image:
+ radial-gradient(ellipse at top,#47217b70,transparent 55%),
+ radial-gradient(ellipse at bottom,#063f6750,transparent 50%);
+}
+.wrap{max-width:480px;margin:30px auto}
+.card{
+ background:linear-gradient(145deg,#ffffff12,#ffffff04);
+ border:1px solid #ffffff20;border-radius:28px;
+ padding:28px 22px;backdrop-filter:blur(20px);
+ box-shadow:0 20px 70px #0009;
+}
+.logo{
+ text-align:center;font-size:34px;font-weight:900;
+ letter-spacing:2px;
+ background:linear-gradient(90deg,#b39aff,#fff,#6ce4ff);
+ -webkit-background-clip:text;color:transparent
+}
+.sub{text-align:center;color:#8d91b2;font-size:10px;
+ letter-spacing:4px;margin:10px 0 25px}
+.orb{
+ width:85px;height:85px;border-radius:50%;margin:25px auto;
+ display:grid;place-items:center;font-size:36px;
+ background:radial-gradient(circle,#a78bfa,#35166c);
+ box-shadow:0 0 35px #8b5cf655;
+ animation:pulse 3s infinite
+}
+@keyframes pulse{50%{transform:scale(1.07)}}
+h2{text-align:center;font-size:22px;margin-bottom:12px}
+.desc{text-align:center;color:#999dbb;font-size:13px;
+ line-height:1.6;margin-bottom:25px}
+input{
+ width:100%;height:55px;padding:0 55px 0 16px;
+ background:#101323;border:1px solid #343852;
+ border-radius:13px;color:white;font-size:15px;outline:none
+}
+input:focus{border-color:#a18aff}
+.passbox{position:relative}
+.eye{
+ position:absolute;right:5px;top:5px;height:45px;width:45px;
+ border:0;background:transparent;color:#b7b0db;font-size:20px
+}
+button{cursor:pointer}
+.btn{
+ width:100%;padding:16px;border:0;border-radius:13px;
+ margin-top:15px;font-weight:bold;font-size:14px
+}
+.primary{background:linear-gradient(100deg,#7046e8,#a18aff);color:white}
+.secondary{background:#171a2b;color:white;border:1px solid #ffffff20}
+.status{text-align:center;color:#ff9199;font-size:13px;
+ min-height:22px;margin-top:15px;line-height:1.5}
+.hidden{display:none!important}
+#library{margin-top:25px}
+.section-title{font-size:16px;margin:20px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.video-card{
+ background:#17192a;border:1px solid #ffffff15;
+ border-radius:15px;overflow:hidden;cursor:pointer
+}
+.cover{
+ height:90px;display:grid;place-items:center;font-size:30px;
+ background:linear-gradient(135deg,#30205b,#123a52)
+}
+.info{padding:12px;font-size:12px}
+.badge{display:block;margin-top:8px;font-weight:bold;font-size:10px}
+.available{color:#4ce6a1}
+.unavailable{color:#ff626e}
+#playerScreen{margin-top:20px}
+video{width:100%;background:black;border-radius:15px}
+.footer{text-align:center;color:#686781;font-size:10px;
+ letter-spacing:2px;margin-top:25px}
+#loading{
+ position:fixed;inset:0;z-index:10;background:#080612;
+ display:none;flex-direction:column;align-items:center;
+ justify-content:center;padding:25px
+}
+#loading h2{font-size:25px;margin-bottom:30px}
+#barbox{width:85%;height:8px;background:#25233b;border-radius:10px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#4deaff)}
+#action{font-size:45px;margin:20px;animation:action 1s infinite alternate}
+@keyframes action{to{transform:translateX(80px) rotate(25deg)}}
+#loadtext{color:#9b9ab9;margin-top:20px;font-size:13px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="card">
+
+<div class="logo">DholaDhola</div>
+<div class="sub">PRIVATE VIDEO EXPERIENCE</div>
+<div class="orb">🔐</div>
+
+<div id="login">
+<h2>Access Terminal</h2>
+<p class="desc">Enter your sequential access password.</p>
+
+<div class="passbox">
+<input id="password" type="password" placeholder="Enter password">
+<button class="eye" onclick="toggleEye()">👁</button>
+</div>
+
+<button class="btn primary" onclick="unlock()">UNLOCK ACCESS</button>
+<button class="btn secondary" onclick="bio()">FINGERPRINT / FACE ID</button>
+<div class="status" id="status"></div>
+</div>
+
+<div id="library" class="hidden">
+<h2>Video Archive</h2>
+<p class="desc">Select one available video. Each access is single-use.</p>
+<div id="grid" class="grid"></div>
+<div class="status" id="libstatus"></div>
+</div>
+
+<div id="playerScreen" class="hidden">
+<h2 id="playingTitle">DholaDhola</h2>
+<p class="desc">Private playback session</p>
+<video id="player" playsinline controlslist="nodownload noplaybackrate"
+ disablepictureinpicture></video>
+<button class="btn secondary" onclick="exitVideo()">EXIT VIDEO</button>
+</div>
+
+<div class="footer">PRIVATE ACCESS SYSTEM</div>
+</div>
+</div>
+
+<div id="loading">
+<h2>DholaDhola</h2>
+<div id="action">⚡👊⚡</div>
+<div id="barbox"><div id="bar"></div></div>
+<div id="loadtext">INITIALIZING VIDEO...</div>
+</div>
+
+<script>
+// CONFIGURATION
+const GITHUB_USERNAME = "YOUR_GITHUB_USERNAME";
+const REPOSITORY = "DholaDhola";
+const BRANCH = "main";
+
+// Sequential password list
+const PASSWORDS = [
+"DholaDholaDhola@666",
+"DholaDhola@002","DholaDhola@003","DholaDhola@004",
+"DholaDhola@005","DholaDhola@006","DholaDhola@007",
+"DholaDhola@008","DholaDhola@009","DholaDhola@010",
+"DholaDhola@011","DholaDhola@012","DholaDhola@013",
+"DholaDhola@014","DholaDhola@015","DholaDhola@016",
+"DholaDhola@017","DholaDhola@018","DholaDhola@019",
+"DholaDhola@020","DholaDhola@021","DholaDhola@022",
+"DholaDhola@023","DholaDhola@024","DholaDhola@025",
+"DholaDhola@026","DholaDhola@027","DholaDhola@028",
+"DholaDhola@029","DholaDhola@030","DholaDhola@031",
+"DholaDhola@032","DholaDhola@033","DholaDhola@034",
+"DholaDhola@035","DholaDhola@036","DholaDhola@037",
+"DholaDhola@038","DholaDhola@039","DholaDhola@040",
+"DholaDhola@041","DholaDhola@042","DholaDhola@043",
+"DholaDhola@044","DholaDhola@045","DholaDhola@046",
+"DholaDhola@047","DholaDhola@048","DholaDhola@049",
+"DholaDhola@050"
+];
+
+let currentPasswordIndex = 0;
+let currentVideo = null;
+let files = new Set();
+
+function toggleEye(){
+ const p=document.getElementById("password");
+ p.type=p.type==="password"?"text":"password";
+}
+
+async function scanFiles(){
+ try{
+  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${REPOSITORY}/contents/?ref=${BRANCH}`;
+  const r=await fetch(url);
+  if(!r.ok)throw Error("GitHub files unavailable");
+  const data=await r.json();
+  files=new Set(data.filter(x=>x.type==="file").map(x=>x.name.toLowerCase()));
+  return true;
+ }catch(e){
+  document.getElementById("status").textContent="Repository scan failed. Check GitHub username.";
+  return false;
+ }
+}
+
+async function unlock(){
+ const entered=document.getElementById("password").value;
+ const status=document.getElementById("status");
+
+ if(currentPasswordIndex>=50){
+  status.textContent="All 50 passwords have been used.";
+  return;
+ }
+
+ if(entered!==PASSWORDS[currentPasswordIndex]){
+  status.textContent="❌ Incorrect password. Access denied.";
+  return;
+ }
+
+ status.textContent="Scanning video archive...";
+
+ if(!await scanFiles())return;
+
+ currentPasswordIndex++;
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("library").classList.remove("hidden");
+ document.getElementById("libstatus").textContent=
+ "Access granted. Select one video.";
+ renderLibrary("Dhola");
+}
+
+function renderLibrary(section){
+ const grid=document.getElementById("grid");
+ grid.innerHTML="";
+ for(let i=1;i<=50;i++){
+  const name=`Video${i}.mp4`;
+  const available=files.has(name.toLowerCase());
+  const card=document.createElement("div");
+  card.className="video-card";
+  card.innerHTML=`
+  <div class="cover">🎬</div>
+  <div class="info">
+  ${section} Video ${i}
+  <span class="badge ${available?"available":"unavailable"}">
+  ${available?"● AVAILABLE":"● UNAVAILABLE"}
+  </span>
+  </div>`;
+  if(available)card.onclick=()=>playVideo(name,section,i);
+  grid.appendChild(card);
+ }
+}
+
+async function playVideo(file,section,num){
+ currentVideo=`https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPOSITORY}/${BRANCH}/${file}`;
+
+ document.getElementById("library").classList.add("hidden");
+ document.getElementById("loading").style.display="flex";
+
+ let start=Date.now();
+ let timer=setInterval(()=>{
+  let progress=Math.min((Date.now()-start)/5000*100,100);
+  document.getElementById("bar").style.width=progress+"%";
+  document.getElementById("loadtext").textContent=
+  "LOADING VIDEO "+Math.floor(progress)+"%";
+ },50);
+
+ await new Promise(r=>setTimeout(r,5000));
+ clearInterval(timer);
+
+ document.getElementById("loading").style.display="none";
+ document.getElementById("playerScreen").classList.remove("hidden");
+ document.getElementById("playingTitle").textContent=
+ section+" Video "+num;
+
+ const player=document.getElementById("player");
+ player.src=currentVideo;
+ player.load();
+
+ try{
+  await player.play();
+ }catch(e){
+  document.getElementById("libstatus").textContent=
+  "Playback failed. Video format or network issue.";
+ }
+}
+
+function exitVideo(){
+ const player=document.getElementById("player");
+ player.pause();
+ player.removeAttribute("src");
+ player.load();
+
+ document.getElementById("playerScreen").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("password").value="";
+ document.getElementById("status").textContent=
+ "Video session ended. Enter next sequential password.";
+}
+
+function bio(){
+ document.getElementById("status").textContent=
+ "Passkey biometric registration and server verification are not configured yet.";
+}
+
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{
+ if(e.key==="PrintScreen"){
+  document.body.style.filter="blur(20px)";
+  setTimeout(()=>document.body.style.filter="",1500);
+ }
+});
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  const p=document.getElementById("player");
+  if(!p.paused)p.pause();
+ }
+});
+</script>
+</body>
+</html>
