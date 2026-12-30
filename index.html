@@ -9,98 +9,271 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
- font-family:Arial,sans-serif;background:#080612;color:white;
- min-height:100vh;padding:22px;
+ font-family:Arial,sans-serif;
+ background:#080612;
+ color:white;
+ min-height:100vh;
+ padding:22px;
  background-image:
  radial-gradient(ellipse at top,#47217b70,transparent 55%),
  radial-gradient(ellipse at bottom,#063f6750,transparent 50%);
 }
+
 .wrap{max-width:520px;margin:30px auto}
+
 .card{
  background:linear-gradient(145deg,#ffffff12,#ffffff04);
- border:1px solid #ffffff20;border-radius:28px;
- padding:28px 22px;backdrop-filter:blur(20px);
+ border:1px solid #ffffff20;
+ border-radius:28px;
+ padding:28px 22px;
+ backdrop-filter:blur(20px);
  box-shadow:0 20px 70px #0009;
 }
+
 .logo{
- text-align:center;font-size:34px;font-weight:900;
+ text-align:center;
+ font-size:34px;
+ font-weight:900;
  letter-spacing:2px;
  background:linear-gradient(90deg,#b39aff,#fff,#6ce4ff);
- -webkit-background-clip:text;color:transparent
+ -webkit-background-clip:text;
+ color:transparent;
 }
-.sub{text-align:center;color:#8d91b2;font-size:10px;
- letter-spacing:4px;margin:10px 0 25px}
+
+.sub{
+ text-align:center;
+ color:#8d91b2;
+ font-size:10px;
+ letter-spacing:4px;
+ margin:10px 0 25px;
+}
+
 .orb{
- width:85px;height:85px;border-radius:50%;margin:25px auto;
- display:grid;place-items:center;font-size:36px;
+ width:85px;
+ height:85px;
+ border-radius:50%;
+ margin:25px auto;
+ display:grid;
+ place-items:center;
+ font-size:36px;
  background:radial-gradient(circle,#a78bfa,#35166c);
- box-shadow:0 0 35px #8b5cf655;animation:pulse 3s infinite
+ box-shadow:0 0 35px #8b5cf655;
+ animation:pulse 3s infinite;
 }
-@keyframes pulse{50%{transform:scale(1.07)}}
-h2{text-align:center;font-size:22px;margin-bottom:12px}
-.desc{text-align:center;color:#999dbb;font-size:13px;
- line-height:1.6;margin-bottom:25px}
+
+@keyframes pulse{
+ 50%{transform:scale(1.07)}
+}
+
+h2{
+ text-align:center;
+ font-size:22px;
+ margin-bottom:12px;
+}
+
+.desc{
+ text-align:center;
+ color:#999dbb;
+ font-size:13px;
+ line-height:1.6;
+ margin-bottom:25px;
+}
+
 input{
- width:100%;height:55px;padding:0 55px 0 16px;
- background:#101323;border:1px solid #343852;
- border-radius:13px;color:white;font-size:15px;outline:none
+ width:100%;
+ height:55px;
+ padding:0 55px 0 16px;
+ background:#101323;
+ border:1px solid #343852;
+ border-radius:13px;
+ color:white;
+ font-size:15px;
+ outline:none;
 }
+
 input:focus{border-color:#a18aff}
+
 .passbox{position:relative}
+
 .eye{
- position:absolute;right:5px;top:5px;height:45px;width:45px;
- border:0;background:transparent;color:#b7b0db;font-size:20px
+ position:absolute;
+ right:5px;
+ top:5px;
+ height:45px;
+ width:45px;
+ border:0;
+ background:transparent;
+ color:#b7b0db;
+ font-size:20px;
 }
+
 button{cursor:pointer}
+
 .btn{
- width:100%;padding:16px;border:0;border-radius:13px;
- margin-top:15px;font-weight:bold;font-size:14px
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:13px;
+ margin-top:15px;
+ font-weight:bold;
+ font-size:14px;
 }
-.primary{background:linear-gradient(100deg,#7046e8,#a18aff);color:white}
-.secondary{background:#171a2b;color:white;border:1px solid #ffffff20}
-.status{text-align:center;color:#ff9199;font-size:13px;
- min-height:22px;margin-top:15px;line-height:1.5}
+
+.primary{
+ background:linear-gradient(100deg,#7046e8,#a18aff);
+ color:white;
+}
+
+.secondary{
+ background:#171a2b;
+ color:white;
+ border:1px solid #ffffff20;
+}
+
+.status{
+ text-align:center;
+ color:#ff9199;
+ font-size:13px;
+ min-height:22px;
+ margin-top:15px;
+ line-height:1.5;
+}
+
 .hidden{display:none!important}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+
+.tabs{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin:20px 0;
+}
+
 .tab{
- padding:13px 5px;border-radius:12px;background:#171a2b;
- color:#aaa;border:1px solid #ffffff20;font-weight:bold
+ padding:13px 5px;
+ border-radius:12px;
+ background:#171a2b;
+ color:#aaa;
+ border:1px solid #ffffff20;
+ font-weight:bold;
 }
-.tab.active{background:linear-gradient(100deg,#7046e8,#a18aff);color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.tab.active{
+ background:linear-gradient(100deg,#7046e8,#a18aff);
+ color:white;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
 .video-card{
- background:#17192a;border:1px solid #ffffff15;
- border-radius:15px;overflow:hidden
+ background:#17192a;
+ border:1px solid #ffffff15;
+ border-radius:15px;
+ overflow:hidden;
+ cursor:pointer;
 }
+
+.video-card.disabled{
+ opacity:.7;
+ cursor:default;
+}
+
 .cover{
- height:90px;display:grid;place-items:center;font-size:30px;
- background:linear-gradient(135deg,#30205b,#123a52)
+ height:90px;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+ background:linear-gradient(135deg,#30205b,#123a52);
 }
-.info{padding:12px;font-size:12px}
-.badge{display:block;margin-top:8px;font-weight:bold;font-size:10px}
+
+.info{
+ padding:12px;
+ font-size:12px;
+}
+
+.badge{
+ display:block;
+ margin-top:8px;
+ font-weight:bold;
+ font-size:10px;
+}
+
+/* Available और Unavailable दोनों Green */
 .available{color:#4ce6a1}
-.unavailable{color:#ff626e}
-.video-card.disabled{opacity:.7}
+.unavailable{color:#4ce6a1}
+
 #playerScreen{margin-top:20px}
-video{width:100%;background:black;border-radius:15px}
-.footer{text-align:center;color:#686781;font-size:10px;
- letter-spacing:2px;margin-top:25px}
-#loading{
- position:fixed;inset:0;z-index:10;background:#080612;
- display:none;flex-direction:column;align-items:center;
- justify-content:center;padding:25px
+
+video{
+ width:100%;
+ background:black;
+ border-radius:15px;
 }
-#loading h2{font-size:25px;margin-bottom:30px}
-#barbox{width:85%;height:8px;background:#25233b;border-radius:10px;overflow:hidden}
-#bar{height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#4deaff)}
-#action{font-size:45px;margin:20px;animation:action 1s infinite alternate}
-@keyframes action{to{transform:translateX(80px) rotate(25deg)}}
-#loadtext{color:#9b9ab9;margin-top:20px;font-size:13px}
+
+.footer{
+ text-align:center;
+ color:#686781;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:25px;
+}
+
+#loading{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#080612;
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+}
+
+#loading h2{
+ font-size:25px;
+ margin-bottom:30px;
+}
+
+#barbox{
+ width:85%;
+ height:8px;
+ background:#25233b;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+#bar{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#8b5cf6,#4deaff);
+}
+
+#action{
+ font-size:45px;
+ margin:20px;
+ animation:action 1s infinite alternate;
+}
+
+@keyframes action{
+ to{transform:translateX(80px) rotate(25deg)}
+}
+
+#loadtext{
+ color:#9b9ab9;
+ margin-top:20px;
+ font-size:13px;
+}
 </style>
 </head>
 
 <body>
+
 <div class="wrap">
 <div class="card">
 
@@ -108,7 +281,9 @@ video{width:100%;background:black;border-radius:15px}
 <div class="sub">PRIVATE VIDEO EXPERIENCE</div>
 <div class="orb">🔐</div>
 
+<!-- LOGIN -->
 <div id="login">
+
 <h2>Access Terminal</h2>
 <p class="desc">Enter your sequential access password.</p>
 
@@ -118,250 +293,404 @@ video{width:100%;background:black;border-radius:15px}
 </div>
 
 <button class="btn primary" onclick="unlock()">UNLOCK ACCESS</button>
-<button class="btn secondary" onclick="bio()">FINGERPRINT / FACE ID</button>
+
+<button class="btn secondary" onclick="bio()">
+FINGERPRINT / FACE ID
+</button>
+
 <div class="status" id="status"></div>
+
 </div>
 
+<!-- VIDEO LIBRARY -->
 <div id="library" class="hidden">
+
 <h2>Video Archive</h2>
 <p class="desc">Choose one available video.</p>
 
 <div class="tabs">
-<button class="tab active" id="tabDhola" onclick="switchSection('Dhola')">Dhola Videos</button>
-<button class="tab" id="tabYogesh" onclick="switchSection('Yogesh')">Yogesh Videos</button>
+
+<button class="tab active" id="tabDhola"
+onclick="switchSection('Dhola')">
+Dhola Videos
+</button>
+
+<button class="tab" id="tabYogesh"
+onclick="switchSection('Yogesh')">
+Yogesh Videos
+</button>
+
 </div>
 
 <div id="grid" class="grid"></div>
+
 <div class="status" id="libstatus"></div>
-<button class="btn secondary" onclick="lockNow()">LOCK & RETURN</button>
+
+<button class="btn secondary" onclick="lockNow()">
+LOCK & RETURN
+</button>
+
 </div>
 
+<!-- VIDEO PLAYER -->
 <div id="playerScreen" class="hidden">
+
 <h2 id="playingTitle">DholaDhola</h2>
+
 <p class="desc">Private playback session</p>
-<video id="player" playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
-<button class="btn secondary" onclick="exitVideo()">EXIT VIDEO</button>
+
+<video
+ id="player"
+ playsinline
+ controls
+ controlslist="nodownload noplaybackrate"
+ disablepictureinpicture>
+</video>
+
+<button class="btn secondary" onclick="exitVideo()">
+EXIT VIDEO
+</button>
+
 </div>
 
 <div class="footer">PRIVATE ACCESS SYSTEM</div>
+
 </div>
 </div>
 
+<!-- LOADING SCREEN -->
 <div id="loading">
+
 <h2>DholaDhola</h2>
+
 <div id="action">⚡👊⚡</div>
-<div id="barbox"><div id="bar"></div></div>
+
+<div id="barbox">
+<div id="bar"></div>
+</div>
+
 <div id="loadtext">INITIALIZING VIDEO...</div>
+
 </div>
 
 <script>
+
+// GitHub Repository Details
 const GITHUB_USERNAME = "yogeshjaatjaat4343-lgtm";
 const REPOSITORY = "DholaDhola";
 const BRANCH = "main";
 
+// MANUAL VIDEO AVAILABILITY
+// अपलोड किए गए वीडियो के नंबर यहाँ डालें
+// बाकी वीडियो Unavailable दिखेंगे
+
+const AVAILABLE_VIDEOS = {
+ Dhola: [1],
+ Yogesh: [1]
+};
+
+// 50 Sequential Passwords
 const PASSWORDS = [
 "DholaDholaDhola@666",
-"DholaDhola@002","DholaDhola@003","DholaDhola@004",
-"DholaDhola@005","DholaDhola@006","DholaDhola@007",
-"DholaDhola@008","DholaDhola@009","DholaDhola@010",
-"DholaDhola@011","DholaDhola@012","DholaDhola@013",
-"DholaDhola@014","DholaDhola@015","DholaDhola@016",
-"DholaDhola@017","DholaDhola@018","DholaDhola@019",
-"DholaDhola@020","DholaDhola@021","DholaDhola@022",
-"DholaDhola@023","DholaDhola@024","DholaDhola@025",
-"DholaDhola@026","DholaDhola@027","DholaDhola@028",
-"DholaDhola@029","DholaDhola@030","DholaDhola@031",
-"DholaDhola@032","DholaDhola@033","DholaDhola@034",
-"DholaDhola@035","DholaDhola@036","DholaDhola@037",
-"DholaDhola@038","DholaDhola@039","DholaDhola@040",
-"DholaDhola@041","DholaDhola@042","DholaDhola@043",
-"DholaDhola@044","DholaDhola@045","DholaDhola@046",
-"DholaDhola@047","DholaDhola@048","DholaDhola@049",
+"DholaDhola@002",
+"DholaDhola@003",
+"DholaDhola@004",
+"DholaDhola@005",
+"DholaDhola@006",
+"DholaDhola@007",
+"DholaDhola@008",
+"DholaDhola@009",
+"DholaDhola@010",
+"DholaDhola@011",
+"DholaDhola@012",
+"DholaDhola@013",
+"DholaDhola@014",
+"DholaDhola@015",
+"DholaDhola@016",
+"DholaDhola@017",
+"DholaDhola@018",
+"DholaDhola@019",
+"DholaDhola@020",
+"DholaDhola@021",
+"DholaDhola@022",
+"DholaDhola@023",
+"DholaDhola@024",
+"DholaDhola@025",
+"DholaDhola@026",
+"DholaDhola@027",
+"DholaDhola@028",
+"DholaDhola@029",
+"DholaDhola@030",
+"DholaDhola@031",
+"DholaDhola@032",
+"DholaDhola@033",
+"DholaDhola@034",
+"DholaDhola@035",
+"DholaDhola@036",
+"DholaDhola@037",
+"DholaDhola@038",
+"DholaDhola@039",
+"DholaDhola@040",
+"DholaDhola@041",
+"DholaDhola@042",
+"DholaDhola@043",
+"DholaDhola@044",
+"DholaDhola@045",
+"DholaDhola@046",
+"DholaDhola@047",
+"DholaDhola@048",
+"DholaDhola@049",
 "DholaDhola@050"
 ];
 
 let currentPasswordIndex = 0;
 let currentSection = "Dhola";
-let files = new Set();
-let scanReady = false;
 
+// PASSWORD EYE
 function toggleEye(){
- const p=document.getElementById("password");
- p.type=p.type==="password"?"text":"password";
+
+ const p = document.getElementById("password");
+
+ p.type = p.type === "password"
+ ? "text"
+ : "password";
+
 }
 
-async function scanFiles(){
- try{
-  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${REPOSITORY}/contents/?ref=${BRANCH}`;
-  const r=await fetch(url);
+// PASSWORD LOGIN
+function unlock(){
 
-  if(!r.ok){
-   throw Error("GitHub API error: "+r.status);
-  }
+ const entered = document.getElementById("password").value;
+ const status = document.getElementById("status");
 
-  const data=await r.json();
+ if(currentPasswordIndex >= 50){
 
-  if(!Array.isArray(data)){
-   throw Error("Invalid GitHub response");
-  }
-
-  files=new Set(
-   data.filter(x=>x.type==="file").map(x=>x.name.toLowerCase())
-  );
-
-  scanReady=true;
-  return true;
-
- }catch(e){
-  scanReady=false;
-  document.getElementById("status").textContent=
-   "Repository scan failed. Check username, repository, branch or API access.";
-  console.error(e);
-  return false;
- }
-}
-
-async function unlock(){
- const entered=document.getElementById("password").value;
- const status=document.getElementById("status");
-
- if(currentPasswordIndex>=50){
-  status.textContent="All 50 passwords have been used.";
+  status.textContent = "All 50 passwords have been used.";
   return;
+
  }
 
- if(entered!==PASSWORDS[currentPasswordIndex]){
-  status.textContent="Incorrect password. Access denied.";
+ if(entered !== PASSWORDS[currentPasswordIndex]){
+
+  status.textContent = "Incorrect password. Access denied.";
   return;
+
  }
-
- status.textContent="Scanning video archive...";
-
- if(!await scanFiles())return;
 
  currentPasswordIndex++;
 
  document.getElementById("login").classList.add("hidden");
+
  document.getElementById("library").classList.remove("hidden");
- document.getElementById("libstatus").textContent="Access granted.";
+
+ document.getElementById("libstatus").textContent = "Access granted.";
+
  switchSection("Dhola");
+
 }
 
+// SWITCH VIDEO SECTION
 function switchSection(section){
- currentSection=section;
 
- document.getElementById("tabDhola").classList.toggle("active",section==="Dhola");
- document.getElementById("tabYogesh").classList.toggle("active",section==="Yogesh");
+ currentSection = section;
+
+ document.getElementById("tabDhola").classList.toggle(
+ "active",section === "Dhola"
+ );
+
+ document.getElementById("tabYogesh").classList.toggle(
+ "active",section === "Yogesh"
+ );
 
  renderLibrary(section);
+
 }
 
+// RENDER VIDEO LIST
 function renderLibrary(section){
- const grid=document.getElementById("grid");
- grid.innerHTML="";
 
- for(let i=1;i<=50;i++){
-  const prefix=section==="Dhola"?"Video":"YogeshVideo";
-  const name=`${prefix}${i}.mp4`;
-  const available=files.has(name.toLowerCase());
+ const grid = document.getElementById("grid");
 
-  const card=document.createElement("div");
-  card.className="video-card"+(available?"":" disabled");
+ grid.innerHTML = "";
 
-  card.innerHTML=`
-   <div class="cover">${available?"🎬":"🔒"}</div>
+ for(let i = 1; i <= 50; i++){
+
+  const prefix = section === "Dhola"
+  ? "Video"
+  : "YogeshVideo";
+
+  const name = `${prefix}${i}.mp4`;
+
+  const available = AVAILABLE_VIDEOS[section].includes(i);
+
+  const card = document.createElement("div");
+
+  card.className = "video-card" + (available ? "" : " disabled");
+
+  card.innerHTML = `
+   <div class="cover">
+    ${available ? "🎬" : "🔒"}
+   </div>
+
    <div class="info">
-   ${section} Video ${i}
-   <span class="badge ${available?"available":"unavailable"}">
-   ${available?"● AVAILABLE":"● UNAVAILABLE"}
-   </span>
-   </div>`;
+
+    ${section} Video ${i}
+
+    <span class="badge ${available ? "available" : "unavailable"}">
+
+     ● ${available ? "AVAILABLE" : "UNAVAILABLE"}
+
+    </span>
+
+   </div>
+  `;
 
   if(available){
-   card.onclick=()=>playVideo(name,section,i);
+
+   card.onclick = () => playVideo(name,section,i);
+
   }
 
   grid.appendChild(card);
+
  }
+
 }
 
+// DIRECT GITHUB VIDEO PLAYBACK
 async function playVideo(file,section,num){
- const videoURL=`https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPOSITORY}/${BRANCH}/${file}`;
+
+ const videoURL =
+ `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPOSITORY}/${BRANCH}/${encodeURIComponent(file)}`;
 
  document.getElementById("library").classList.add("hidden");
- document.getElementById("loading").style.display="flex";
 
- const bar=document.getElementById("bar");
- const loadtext=document.getElementById("loadtext");
- let start=Date.now();
+ document.getElementById("loading").style.display = "flex";
 
- let timer=setInterval(()=>{
-  let progress=Math.min((Date.now()-start)/5000*100,100);
-  bar.style.width=progress+"%";
-  loadtext.textContent="INITIALIZING "+Math.floor(progress)+"%";
+ const bar = document.getElementById("bar");
+
+ const loadtext = document.getElementById("loadtext");
+
+ const start = Date.now();
+
+ let timer = setInterval(()=>{
+
+  let progress = Math.min((Date.now() - start) / 5000 * 100,100);
+
+  bar.style.width = progress + "%";
+
+  loadtext.textContent = "INITIALIZING " + Math.floor(progress) + "%";
+
  },50);
 
- await new Promise(r=>setTimeout(r,5000));
+ await new Promise(r => setTimeout(r,5000));
+
  clearInterval(timer);
 
- document.getElementById("loading").style.display="none";
- document.getElementById("playerScreen").classList.remove("hidden");
- document.getElementById("playingTitle").textContent=section+" Video "+num;
+ document.getElementById("loading").style.display = "none";
 
- const player=document.getElementById("player");
- player.src=videoURL;
+ document.getElementById("playerScreen").classList.remove("hidden");
+
+ document.getElementById("playingTitle").textContent =
+ section + " Video " + num;
+
+ const player = document.getElementById("player");
+
+ player.src = videoURL;
+
  player.load();
 
  try{
+
   await player.play();
+
  }catch(e){
-  document.getElementById("libstatus").textContent=
-   "Playback failed. Check video format or internet connection.";
+
+  document.getElementById("playingTitle").textContent =
+  section + " Video " + num + " — Playback Failed";
+
+  console.error("Video playback error:",e);
+
  }
+
 }
 
+// EXIT VIDEO
 function exitVideo(){
- const player=document.getElementById("player");
+
+ const player = document.getElementById("player");
+
  player.pause();
+
  player.removeAttribute("src");
+
  player.load();
 
  document.getElementById("playerScreen").classList.add("hidden");
+
  document.getElementById("login").classList.remove("hidden");
- document.getElementById("password").value="";
- document.getElementById("status").textContent=
-  "Video session ended. Enter next sequential password.";
+
+ document.getElementById("password").value = "";
+
+ document.getElementById("status").textContent =
+ "Video session ended. Enter next sequential password.";
+
 }
 
+// LOCK SESSION
 function lockNow(){
+
  document.getElementById("library").classList.add("hidden");
+
  document.getElementById("login").classList.remove("hidden");
- document.getElementById("password").value="";
- document.getElementById("status").textContent="Session locked.";
+
+ document.getElementById("password").value = "";
+
+ document.getElementById("status").textContent = "Session locked.";
+
 }
 
+// BIOMETRIC PLACEHOLDER
 function bio(){
- document.getElementById("status").textContent=
-  "Real Passkey / Fingerprint authentication needs server-side registration and verification.";
+
+ document.getElementById("status").textContent =
+ "Real Passkey / Fingerprint authentication needs server-side registration and verification.";
+
 }
 
+// AUTO EXIT WHEN VIDEO ENDS
 document.getElementById("player").addEventListener("ended",exitVideo);
 
-document.addEventListener("contextmenu",e=>e.preventDefault());
+// DISABLE RIGHT CLICK
+document.addEventListener("contextmenu",e => e.preventDefault());
 
+// SCREENSHOT BLUR ATTEMPT
 document.addEventListener("keydown",e=>{
- if(e.key==="PrintScreen"){
-  document.body.style.filter="blur(20px)";
-  setTimeout(()=>document.body.style.filter="",1500);
+
+ if(e.key === "PrintScreen"){
+
+  document.body.style.filter = "blur(20px)";
+
+  setTimeout(()=>document.body.style.filter = "",1500);
+
  }
+
 });
 
+// PAUSE VIDEO WHEN PAGE HIDDEN
 document.addEventListener("visibilitychange",()=>{
+
  if(document.hidden){
-  const p=document.getElementById("player");
+
+  const p = document.getElementById("player");
+
   if(!p.paused)p.pause();
+
  }
+
 });
+
 </script>
+
 </body>
 </html>
