@@ -16,7 +16,7 @@ body{
  radial-gradient(ellipse at top,#47217b70,transparent 55%),
  radial-gradient(ellipse at bottom,#063f6750,transparent 50%);
 }
-.wrap{max-width:480px;margin:30px auto}
+.wrap{max-width:520px;margin:30px auto}
 .card{
  background:linear-gradient(145deg,#ffffff12,#ffffff04);
  border:1px solid #ffffff20;border-radius:28px;
@@ -35,8 +35,7 @@ body{
  width:85px;height:85px;border-radius:50%;margin:25px auto;
  display:grid;place-items:center;font-size:36px;
  background:radial-gradient(circle,#a78bfa,#35166c);
- box-shadow:0 0 35px #8b5cf655;
- animation:pulse 3s infinite
+ box-shadow:0 0 35px #8b5cf655;animation:pulse 3s infinite
 }
 @keyframes pulse{50%{transform:scale(1.07)}}
 h2{text-align:center;font-size:22px;margin-bottom:12px}
@@ -63,12 +62,16 @@ button{cursor:pointer}
 .status{text-align:center;color:#ff9199;font-size:13px;
  min-height:22px;margin-top:15px;line-height:1.5}
 .hidden{display:none!important}
-#library{margin-top:25px}
-.section-title{font-size:16px;margin:20px 0 14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.tab{
+ padding:13px 5px;border-radius:12px;background:#171a2b;
+ color:#aaa;border:1px solid #ffffff20;font-weight:bold
+}
+.tab.active{background:linear-gradient(100deg,#7046e8,#a18aff);color:white}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .video-card{
  background:#17192a;border:1px solid #ffffff15;
- border-radius:15px;overflow:hidden;cursor:pointer
+ border-radius:15px;overflow:hidden
 }
 .cover{
  height:90px;display:grid;place-items:center;font-size:30px;
@@ -78,6 +81,7 @@ button{cursor:pointer}
 .badge{display:block;margin-top:8px;font-weight:bold;font-size:10px}
 .available{color:#4ce6a1}
 .unavailable{color:#ff626e}
+.video-card.disabled{opacity:.7}
 #playerScreen{margin-top:20px}
 video{width:100%;background:black;border-radius:15px}
 .footer{text-align:center;color:#686781;font-size:10px;
@@ -120,16 +124,22 @@ video{width:100%;background:black;border-radius:15px}
 
 <div id="library" class="hidden">
 <h2>Video Archive</h2>
-<p class="desc">Select one available video. Each access is single-use.</p>
+<p class="desc">Choose one available video.</p>
+
+<div class="tabs">
+<button class="tab active" id="tabDhola" onclick="switchSection('Dhola')">Dhola Videos</button>
+<button class="tab" id="tabYogesh" onclick="switchSection('Yogesh')">Yogesh Videos</button>
+</div>
+
 <div id="grid" class="grid"></div>
 <div class="status" id="libstatus"></div>
+<button class="btn secondary" onclick="lockNow()">LOCK & RETURN</button>
 </div>
 
 <div id="playerScreen" class="hidden">
 <h2 id="playingTitle">DholaDhola</h2>
 <p class="desc">Private playback session</p>
-<video id="player" playsinline controlslist="nodownload noplaybackrate"
- disablepictureinpicture></video>
+<video id="player" playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
 <button class="btn secondary" onclick="exitVideo()">EXIT VIDEO</button>
 </div>
 
@@ -145,12 +155,10 @@ video{width:100%;background:black;border-radius:15px}
 </div>
 
 <script>
-// CONFIGURATION
-const GITHUB_USERNAME = "YOUR_GITHUB_USERNAME";
+const GITHUB_USERNAME = "yogeshjaatjaat4343-lgtm";
 const REPOSITORY = "DholaDhola";
 const BRANCH = "main";
 
-// Sequential password list
 const PASSWORDS = [
 "DholaDholaDhola@666",
 "DholaDhola@002","DholaDhola@003","DholaDhola@004",
@@ -173,8 +181,9 @@ const PASSWORDS = [
 ];
 
 let currentPasswordIndex = 0;
-let currentVideo = null;
+let currentSection = "Dhola";
 let files = new Set();
+let scanReady = false;
 
 function toggleEye(){
  const p=document.getElementById("password");
@@ -185,12 +194,29 @@ async function scanFiles(){
  try{
   const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${REPOSITORY}/contents/?ref=${BRANCH}`;
   const r=await fetch(url);
-  if(!r.ok)throw Error("GitHub files unavailable");
+
+  if(!r.ok){
+   throw Error("GitHub API error: "+r.status);
+  }
+
   const data=await r.json();
-  files=new Set(data.filter(x=>x.type==="file").map(x=>x.name.toLowerCase()));
+
+  if(!Array.isArray(data)){
+   throw Error("Invalid GitHub response");
+  }
+
+  files=new Set(
+   data.filter(x=>x.type==="file").map(x=>x.name.toLowerCase())
+  );
+
+  scanReady=true;
   return true;
+
  }catch(e){
-  document.getElementById("status").textContent="Repository scan failed. Check GitHub username.";
+  scanReady=false;
+  document.getElementById("status").textContent=
+   "Repository scan failed. Check username, repository, branch or API access.";
+  console.error(e);
   return false;
  }
 }
@@ -205,7 +231,7 @@ async function unlock(){
  }
 
  if(entered!==PASSWORDS[currentPasswordIndex]){
-  status.textContent="❌ Incorrect password. Access denied.";
+  status.textContent="Incorrect password. Access denied.";
   return;
  }
 
@@ -214,46 +240,65 @@ async function unlock(){
  if(!await scanFiles())return;
 
  currentPasswordIndex++;
+
  document.getElementById("login").classList.add("hidden");
  document.getElementById("library").classList.remove("hidden");
- document.getElementById("libstatus").textContent=
- "Access granted. Select one video.";
- renderLibrary("Dhola");
+ document.getElementById("libstatus").textContent="Access granted.";
+ switchSection("Dhola");
+}
+
+function switchSection(section){
+ currentSection=section;
+
+ document.getElementById("tabDhola").classList.toggle("active",section==="Dhola");
+ document.getElementById("tabYogesh").classList.toggle("active",section==="Yogesh");
+
+ renderLibrary(section);
 }
 
 function renderLibrary(section){
  const grid=document.getElementById("grid");
  grid.innerHTML="";
+
  for(let i=1;i<=50;i++){
-  const name=`Video${i}.mp4`;
+  const prefix=section==="Dhola"?"Video":"YogeshVideo";
+  const name=`${prefix}${i}.mp4`;
   const available=files.has(name.toLowerCase());
+
   const card=document.createElement("div");
-  card.className="video-card";
+  card.className="video-card"+(available?"":" disabled");
+
   card.innerHTML=`
-  <div class="cover">🎬</div>
-  <div class="info">
-  ${section} Video ${i}
-  <span class="badge ${available?"available":"unavailable"}">
-  ${available?"● AVAILABLE":"● UNAVAILABLE"}
-  </span>
-  </div>`;
-  if(available)card.onclick=()=>playVideo(name,section,i);
+   <div class="cover">${available?"🎬":"🔒"}</div>
+   <div class="info">
+   ${section} Video ${i}
+   <span class="badge ${available?"available":"unavailable"}">
+   ${available?"● AVAILABLE":"● UNAVAILABLE"}
+   </span>
+   </div>`;
+
+  if(available){
+   card.onclick=()=>playVideo(name,section,i);
+  }
+
   grid.appendChild(card);
  }
 }
 
 async function playVideo(file,section,num){
- currentVideo=`https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPOSITORY}/${BRANCH}/${file}`;
+ const videoURL=`https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPOSITORY}/${BRANCH}/${file}`;
 
  document.getElementById("library").classList.add("hidden");
  document.getElementById("loading").style.display="flex";
 
+ const bar=document.getElementById("bar");
+ const loadtext=document.getElementById("loadtext");
  let start=Date.now();
+
  let timer=setInterval(()=>{
   let progress=Math.min((Date.now()-start)/5000*100,100);
-  document.getElementById("bar").style.width=progress+"%";
-  document.getElementById("loadtext").textContent=
-  "LOADING VIDEO "+Math.floor(progress)+"%";
+  bar.style.width=progress+"%";
+  loadtext.textContent="INITIALIZING "+Math.floor(progress)+"%";
  },50);
 
  await new Promise(r=>setTimeout(r,5000));
@@ -261,18 +306,17 @@ async function playVideo(file,section,num){
 
  document.getElementById("loading").style.display="none";
  document.getElementById("playerScreen").classList.remove("hidden");
- document.getElementById("playingTitle").textContent=
- section+" Video "+num;
+ document.getElementById("playingTitle").textContent=section+" Video "+num;
 
  const player=document.getElementById("player");
- player.src=currentVideo;
+ player.src=videoURL;
  player.load();
 
  try{
   await player.play();
  }catch(e){
   document.getElementById("libstatus").textContent=
-  "Playback failed. Video format or network issue.";
+   "Playback failed. Check video format or internet connection.";
  }
 }
 
@@ -286,21 +330,32 @@ function exitVideo(){
  document.getElementById("login").classList.remove("hidden");
  document.getElementById("password").value="";
  document.getElementById("status").textContent=
- "Video session ended. Enter next sequential password.";
+  "Video session ended. Enter next sequential password.";
+}
+
+function lockNow(){
+ document.getElementById("library").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("password").value="";
+ document.getElementById("status").textContent="Session locked.";
 }
 
 function bio(){
  document.getElementById("status").textContent=
- "Passkey biometric registration and server verification are not configured yet.";
+  "Real Passkey / Fingerprint authentication needs server-side registration and verification.";
 }
 
+document.getElementById("player").addEventListener("ended",exitVideo);
+
 document.addEventListener("contextmenu",e=>e.preventDefault());
+
 document.addEventListener("keydown",e=>{
  if(e.key==="PrintScreen"){
   document.body.style.filter="blur(20px)";
   setTimeout(()=>document.body.style.filter="",1500);
  }
 });
+
 document.addEventListener("visibilitychange",()=>{
  if(document.hidden){
   const p=document.getElementById("player");
