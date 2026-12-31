@@ -4,873 +4,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b13">
-<title>DholaDhola | Private Video Vault</title>
-
+<title>DholaDhola</title>
 <style>
-:root{
- --bg:#070a12;
- --panel:#101725;
- --panel2:#0b1220;
- --line:#26374c;
- --cyan:#5ce8ff;
- --blue:#1499d5;
- --green:#4ce6a1;
- --red:#ff647c;
- --gold:#f7cc76;
- --text:#eef5ff;
- --muted:#8b9bb2;
-}
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;color:var(--text);
- font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;
- background:
- radial-gradient(ellipse at 50% -10%,#17334c 0%,transparent 50%),
- radial-gradient(ellipse at bottom right,#111b32 0%,transparent 45%),
- var(--bg);
+ margin:0;min-height:100vh;background:#070912;color:#eef3ff;
+ font-family:Arial,sans-serif;
+ background-image:radial-gradient(circle at top,#17213c,#070912 65%);
 }
-button,input{font:inherit}
-button{cursor:pointer;transition:.2s}
-button:disabled{opacity:.4;cursor:not-allowed}
-button:focus-visible,input:focus-visible{
- outline:2px solid var(--cyan);outline-offset:2px;
-}
+button{cursor:pointer}
+.hidden{display:none!important}
 header{
- text-align:center;padding:32px 15px 20px;
+ padding:22px 15px;text-align:center;font-size:30px;font-weight:900;
+ letter-spacing:2px;color:#7df9ff;text-shadow:0 0 18px #00cfff;
 }
-.logo{
- font-size:clamp(28px,6vw,42px);
- font-weight:900;letter-spacing:3px;
- color:var(--cyan);
- text-shadow:0 0 22px #5ce8ff45;
-}
-.tagline{
- font-size:11px;letter-spacing:3px;color:var(--muted);
- margin-top:7px;
-}
-.topline{
- width:80px;height:3px;border-radius:10px;
- margin:15px auto;background:linear-gradient(90deg,#167cbd,var(--cyan));
-}
+.sub{text-align:center;color:#8c9bb9;margin-bottom:25px}
 .container{max-width:850px;margin:auto;padding:15px}
 .panel{
- background:linear-gradient(145deg,#131e2e,#0b111c);
- border:1px solid var(--line);border-radius:18px;
- padding:22px;margin-bottom:16px;
- box-shadow:0 14px 40px #0005;
+ background:rgba(20,27,48,.92);border:1px solid #263859;
+ border-radius:20px;padding:22px;margin-bottom:18px;
+ box-shadow:0 0 25px #001c3a55;
 }
-.panelhead{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;margin-bottom:16px;
-}
-h2{font-size:18px;margin:0;color:#bdefff}
-h3{font-size:17px}
-.small{font-size:12px;color:var(--muted);line-height:1.7}
-.badge{
- font-size:10px;letter-spacing:1px;padding:6px 10px;
- border:1px solid #2e5268;border-radius:30px;color:var(--cyan);
- background:#0b1c2a;
-}
-.inputrow{position:relative}
-input{
- width:100%;padding:15px 45px 15px 15px;
- background:#070d16;color:white;
- border:1px solid #30445b;border-radius:12px;
- outline:none;margin:7px 0 13px;
-}
-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #5ce8ff12}
-.eye{
- position:absolute;right:9px;top:17px;
- padding:7px;background:transparent;border:0;color:var(--muted);
-}
+h2{text-align:center;margin-top:0}
 .btn{
- border:1px solid #34536b;background:#15263a;
- color:#e9f8ff;padding:12px 15px;border-radius:11px;
- font-weight:650;font-size:13px;
-}
-.btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
-.btn.primary{
- background:linear-gradient(100deg,#087da9,#1262a2);
- border-color:#1ca7d5;color:white;
- box-shadow:0 5px 18px #087da925;
-}
-.btn.green{border-color:#247855;background:#102d25;color:var(--green)}
-.btn.danger{border-color:#743647;background:#301722;color:#ff8194}
-.btn.full{width:100%}
-.btnrow{display:flex;flex-wrap:wrap;gap:8px}
-.btnrow .btn{flex:1}
-.status{
- font-size:12px;margin-top:13px;color:var(--green);
- min-height:20px;line-height:1.7;
-}
-.warning{
- font-size:11px;color:var(--gold);line-height:1.7;
- margin-top:12px;
-}
-.info{
- background:#0b1b29;border:1px solid #203b52;
- border-radius:11px;padding:12px;
- font-size:12px;line-height:1.7;color:#a9c6d8;
- margin:12px 0;
-}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
- margin:14px 0;
-}
-.stat{
- background:#0a111c;border:1px solid #243447;
- border-radius:12px;padding:12px;text-align:center;
-}
-.stat b{display:block;color:var(--cyan);font-size:20px}
-.stat span{font-size:10px;color:var(--muted)}
-.tabs{display:flex;gap:9px;margin-bottom:16px}
-.tab{
- flex:1;border:1px solid #304258;background:#0a111b;
- color:#91a6bd;border-radius:12px;padding:13px 8px;
- font-size:13px;font-weight:700;
-}
-.tab.active{
- color:var(--cyan);border-color:#278db3;
- background:linear-gradient(120deg,#102b3d,#102033);
-}
-.grid{
- display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
- gap:9px;
-}
-.video-card{
- min-width:0;background:#0a111b;border:1px solid #25354a;
- border-radius:12px;padding:11px 5px;text-align:center;
+ width:100%;padding:16px;border:1px solid #3b668e;border-radius:12px;
+ background:linear-gradient(135deg,#152a48,#101629);
+ color:white;font-size:17px;font-weight:bold;margin:8px 0;
  transition:.2s;
 }
-.video-card:hover{border-color:#4c8aaf;transform:translateY(-2px)}
-.video-card b{display:block;font-size:12px;margin-bottom:8px}
-.video-card span{font-size:10px}
-.available{color:var(--green)}
-.unavailable{color:var(--green);opacity:.65}
-.locked{color:var(--gold)}
-.video-card.used{opacity:.5}
-.video-card button{
- border:0;background:transparent;color:inherit;padding:0;
- width:100%;
+.btn:hover{border-color:#55f4ff;box-shadow:0 0 15px #00d9ff44}
+.primary{background:linear-gradient(135deg,#007fbc,#263bba);border:0}
+input{
+ width:100%;padding:15px;border-radius:12px;border:1px solid #344866;
+ background:#080e1c;color:#fff;font-size:17px;margin:10px 0;
 }
-#player{
- display:block;width:100%;max-height:65vh;
- background:#000;border-radius:14px;margin-top:12px;
+.message{text-align:center;color:#ffbd63;min-height:24px;margin:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.videoCard{
+ border:1px solid #293b5c;background:#0b1222;border-radius:13px;
+ padding:15px;text-align:center;
 }
-.playerbox{
- border:1px solid #263c51;background:#080e17;
- border-radius:15px;padding:13px;margin-top:15px;
+.videoCard h3{margin:4px 0 12px}
+.status{font-size:13px;font-weight:bold;margin-bottom:12px}
+.available{color:#50ffad}
+.unavailable{color:#ff617c}
+.playBtn{
+ width:100%;border:0;border-radius:9px;padding:11px;
+ background:#123a30;color:#58ffb8;font-weight:bold;
 }
-.hidden{display:none!important}
-footer{
- text-align:center;color:#53657c;font-size:11px;
- padding:25px 10px 35px;line-height:1.8;
+.playBtn:disabled{background:#222b3a;color:#7b8498;cursor:not-allowed}
+#loadingScreen{
+ position:fixed;inset:0;background:#050916;z-index:10;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
 }
-#message{font-size:12px;line-height:1.7;margin-top:10px}
-hr{border:0;border-top:1px solid #243447;margin:18px 0}
-@media(max-width:600px){
- .container{padding:10px}
- .panel{padding:17px}
- .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
- .video-card{padding:10px 3px}
- .stats{gap:6px}
- .stat{padding:10px 4px}
- .stat b{font-size:18px}
- .btnrow{gap:5px}
- .btnrow .btn{padding:11px 7px}
+.loaderRing{
+ width:85px;height:85px;border:5px solid #162744;
+ border-top-color:#58f5ff;border-right-color:#8a67ff;
+ border-radius:50%;animation:spin .8s linear infinite;
+ box-shadow:0 0 25px #00d9ff44;
 }
-@media(max-width:370px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loadingTitle{font-size:23px;margin:25px 0;color:#7df9ff}
+.progressOuter{width:80%;max-width:350px;height:12px;background:#18223b;border-radius:20px;overflow:hidden}
+.progressInner{height:100%;width:0;background:linear-gradient(90deg,#00d9ff,#8a67ff);box-shadow:0 0 15px #00d9ff}
+#percent{margin-top:12px;color:#b9c9ed}
+video{width:100%;background:#000;border-radius:12px}
+.footer{text-align:center;color:#53617c;font-size:12px;padding:20px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}header{font-size:25px}}
 </style>
 </head>
-
 <body>
 
-<header>
- <div class="logo">DholaDhola</div>
- <div class="tagline">PRIVATE VIDEO VAULT</div>
- <div class="topline"></div>
-</header>
+<header>DHOLADHOLA</header>
+<div class="sub">PRIVATE VIDEO EXPERIENCE</div>
 
 <div class="container">
 
-<!-- PASSWORD LOGIN -->
-<section class="panel" id="loginPanel">
- <div class="panelhead">
-  <h2>Secure Access</h2>
-  <span class="badge">PASSWORD LOCK</span>
- </div>
+<!-- MAIN MENU -->
+<div id="homePanel" class="panel">
+<h2>Choose Access</h2>
+<button class="btn primary" onclick="openDhola()">DHOLA</button>
+<button class="btn" onclick="biometricUnavailable('Yogesh')">YOGESH</button>
+<div class="message" id="homeMessage"></div>
+</div>
 
- <p class="small">
-  एक पासवर्ड से एक वीडियो। सफल प्लेबैक के बाद पासवर्ड दोबारा इस्तेमाल नहीं होगा।
- </p>
+<!-- PASSWORD SCREEN -->
+<div id="lockPanel" class="panel hidden">
+<h2>Dhola Access</h2>
+<p style="text-align:center;color:#9baecc">Enter the next sequential password</p>
+<input id="passwordInput" type="password" placeholder="Enter password" autocomplete="off">
+<button class="btn primary" onclick="unlockPassword()">UNLOCK</button>
+<button class="btn" onclick="backHome()">BACK</button>
+<div class="message" id="lockMessage"></div>
+</div>
 
- <label class="small" for="passwordInput">Access Password</label>
- <div class="inputrow">
-  <input id="passwordInput" type="password"
-   placeholder="Enter your password"
-   autocomplete="off" spellcheck="false">
-  <button class="eye" onclick="togglePassword()" type="button">SHOW</button>
- </div>
+<!-- VIDEO LIBRARY -->
+<div id="libraryPanel" class="panel hidden">
+<h2 id="libraryTitle">Video Library</h2>
+<p style="text-align:center;color:#9baecc">Choose any Available video</p>
+<div class="grid" id="videoGrid"></div>
+<button class="btn" onclick="backHome()">EXIT</button>
+</div>
 
- <button class="btn primary full" id="unlockBtn" onclick="login()">
-  UNLOCK VIDEO
- </button>
-
- <div id="message"></div>
-
- <div class="status" id="lockStatus">
-  SYSTEM LOCKED
- </div>
-</section>
-
-<!-- PASSKEY PANEL -->
-<section class="panel">
- <div class="panelhead">
-  <h2>Device Authentication</h2>
-  <span class="badge">PASSKEY</span>
- </div>
-
- <p class="small">
-  Yogesh Videos के लिए डिवाइस Passkey / स्थानीय बायोमेट्रिक सत्यापन जरूरी है।
- </p>
-
- <div class="btnrow">
-  <button class="btn primary" onclick="registerPasskey()">
-   REGISTER PASSKEY
-  </button>
-  <button class="btn green" onclick="verifyPasskey()">
-   VERIFY DEVICE
-  </button>
- </div>
-
- <div class="status" id="bioStatus">
-  YOGESH ACCESS LOCKED
- </div>
-
- <div class="warning">
-  डिवाइस फिंगरप्रिंट, फेस अनलॉक या PIN माँग सकता है। केवल HTML में किए गए सत्यापन को सर्वर-साइड सुरक्षा नहीं माना जा सकता।
- </div>
-</section>
-
-<!-- LIBRARY -->
-<section class="panel hidden" id="contentPanel">
-
- <div class="panelhead">
-  <h2>Video Library</h2>
-  <span class="badge" id="vaultBadge">LOCKED</span>
- </div>
-
- <div class="stats">
-  <div class="stat">
-   <b id="totalCount">50</b>
-   <span>TOTAL PASSWORDS</span>
-  </div>
-  <div class="stat">
-   <b id="usedCount">0</b>
-   <span>USED</span>
-  </div>
-  <div class="stat">
-   <b id="remainingCount">50</b>
-   <span>REMAINING</span>
-  </div>
- </div>
-
- <div class="tabs">
-  <button class="tab active" id="dholaTab"
-   onclick="selectSection('Dhola')">
-   Dhola Videos
-  </button>
-
-  <button class="tab" id="yogeshTab"
-   onclick="selectSection('Yogesh')">
-   Yogesh Videos 🔒
-  </button>
- </div>
-
- <div class="info" id="sectionInfo">
-  Dhola Videos सामान्य पासवर्ड से एक्सेस किए जा सकते हैं।
- </div>
-
- <div class="status" id="sectionStatus">
-  Dhola Video Library
- </div>
-
- <div class="playerbox hidden" id="videoArea">
-  <h3 id="videoTitle"></h3>
-  <video id="player" controls playsinline
-   controlsList="nodownload"></video>
-
-  <div class="btnrow">
-   <button class="btn danger" onclick="lockPlayer()">
-    EXIT & LOCK
-   </button>
-   <button class="btn" onclick="relockAll()">
-    CLOSE SESSION
-   </button>
-  </div>
-
-  <div class="warning">
-   वीडियो समाप्त होने पर यह सेशन अपने आप लॉक हो जाएगा।
-  </div>
- </div>
-
- <div class="grid" id="videoGrid"></div>
-</section>
-
-<!-- SECURITY INFO -->
-<section class="panel">
- <div class="panelhead">
-  <h2>Security Status</h2>
-  <span class="badge">LOCAL STORAGE</span>
- </div>
-
- <div class="info">
-  <div>• इस्तेमाल किए पासवर्ड ब्राउज़र में सेव होते हैं।</div>
-  <div>• पेज रीलोड होने पर वीडियो सेशन दोबारा नहीं खुलेगा।</div>
-  <div>• Yogesh का एक्सेस सामान्य सेशन में लॉक रहता है।</div>
-  <div>• एक ही पासवर्ड दोनों वीडियो सेक्शन में दोबारा नहीं चलेगा।</div>
- </div>
-
- <div class="status" id="securityStatus">
-  Local security tracking enabled
- </div>
-
- <p class="warning">
-  यह लोकल लॉक है। ब्राउज़र डेटा हटाने, HTML बदलने या सीधे GitHub वीडियो लिंक खोलने से इसे बायपास किया जा सकता है। पूर्ण सुरक्षा के लिए सर्वर और सुरक्षित वीडियो डिलीवरी चाहिए।
- </p>
-</section>
+<!-- PLAYER -->
+<div id="playerPanel" class="panel hidden">
+<h2 id="playerTitle">Now Playing</h2>
+<video id="player" controls playsinline></video>
+<button class="btn" onclick="finishSession()">CLOSE VIDEO & LOCK</button>
+</div>
 
 </div>
 
-<footer>
- DholaDhola • Private Video Vault<br>
- Local Browser Security System
-</footer>
+<!-- LOADING SCREEN -->
+<div id="loadingScreen" class="hidden">
+<div class="loaderRing"></div>
+<div class="loadingTitle">Preparing Video...</div>
+<div class="progressOuter"><div class="progressInner" id="progressBar"></div></div>
+<div id="percent">0%</div>
+<div style="color:#7286a9;margin-top:15px">Secure Media Loading</div>
+</div>
+
+<div class="footer">DHOLADHOLA • PRIVATE MEDIA</div>
 
 <script>
-"use strict";
+// =====================================================
+// MANUAL VIDEO AVAILABILITY
+// यहां सिर्फ अपलोड किए गए वीडियो नंबर डालें।
+// उदाहरण: [1,2,3] का अर्थ केवल Video 1,2,3 Available हैं।
+// =====================================================
 
-/* =========================
-   REPOSITORY CONFIGURATION
-========================= */
+const AVAILABLE_VIDEOS = {
+ Dhola: [1,2,3],
+ Yogesh: [1,2,3]
+};
 
-const REPO =
-"https://raw.githubusercontent.com/yogeshjaatjaat4343-lgtm/DholaDhola/main/";
+// =====================================================
+// 50 SEQUENTIAL PASSWORDS
+// =====================================================
 
-/* 50 PASSWORDS */
 const PASSWORDS = [
-"DholaDholaDhola@666",
-...Array.from({length:49},(_,i)=>
- "DholaDhola@"+String(i+2).padStart(3,"0"))
+ "DholaDholaDhola@666",
+ ...Array.from({length:49},(_,i)=>"DholaDhola@"+String(i+2).padStart(3,"0"))
 ];
 
-/* STORAGE KEYS */
-const USED_KEY = "DholaDhola_used_passwords_v1";
-const PASSKEY_KEY = "DholaDhola_passkey_id_v1";
+let currentPasswordIndex = 0;
+let sessionActive = false;
+let videoStarted = false;
+let currentSection = "Dhola";
+let loadingTimer = null;
 
-/* SESSION STATE */
-let section = "Dhola";
-let currentIndex = null;
-let bioVerified = false;
-let passkeyId = null;
-let playbackStarted = false;
-let pendingUnlock = false;
-let sessionToken = 0;
-
-/* DOM */
+const homePanel = document.getElementById("homePanel");
+const lockPanel = document.getElementById("lockPanel");
+const libraryPanel = document.getElementById("libraryPanel");
+const playerPanel = document.getElementById("playerPanel");
+const loadingScreen = document.getElementById("loadingScreen");
 const player = document.getElementById("player");
-const message = document.getElementById("message");
-const passwordInput = document.getElementById("passwordInput");
 
-/* =========================
-   STORAGE
-========================= */
-
-function getUsed(){
- try{
-  const data=JSON.parse(localStorage.getItem(USED_KEY)||"[]");
-  if(!Array.isArray(data))return [];
-  return data.filter(n=>Number.isInteger(n)&&n>=0&&n<50);
- }catch(e){
-  return [];
- }
+function hideAll(){
+ homePanel.classList.add("hidden");
+ lockPanel.classList.add("hidden");
+ libraryPanel.classList.add("hidden");
+ playerPanel.classList.add("hidden");
+ loadingScreen.classList.add("hidden");
 }
 
-function saveUsed(list){
- localStorage.setItem(USED_KEY,JSON.stringify(list));
+function openDhola(){
+ hideAll();
+ lockPanel.classList.remove("hidden");
+ document.getElementById("passwordInput").value="";
+ document.getElementById("lockMessage").textContent=
+ "Password "+(currentPasswordIndex+1)+" of 50";
 }
 
-function isUsed(index){
- return getUsed().includes(index);
+function biometricUnavailable(section){
+ document.getElementById("homeMessage").textContent=
+ section+" fingerprint / face authentication is currently unavailable.";
 }
 
-function consumePassword(index){
- const used=getUsed();
-
- if(!used.includes(index)){
-  used.push(index);
-  saveUsed(used);
- }
-
- updateStats();
-}
-
-/* =========================
-   UI
-========================= */
-
-function showMessage(text,color="#72dfff"){
- message.textContent=text;
- message.style.color=color;
-}
-
-function togglePassword(){
- passwordInput.type=
-  passwordInput.type==="password"?"text":"password";
-
- document.querySelector(".eye").textContent=
-  passwordInput.type==="password"?"SHOW":"HIDE";
-}
-
-function updateStats(){
- const used=getUsed().length;
-
- document.getElementById("totalCount").textContent=50;
- document.getElementById("usedCount").textContent=used;
- document.getElementById("remainingCount").textContent=50-used;
-
- document.getElementById("lockStatus").textContent=
-  "USED PASSWORDS: "+used+" / 50";
-
- document.getElementById("vaultBadge").textContent=
-  used===50?"ALL USED":"ACTIVE";
-}
-
-/* =========================
-   PASSWORD LOGIN
-========================= */
-
-function login(){
- if(pendingUnlock){
-  showMessage("वीडियो लोड हो रहा है।","#f7cc76");
-  return;
- }
-
- const value=passwordInput.value.trim();
- const index=PASSWORDS.indexOf(value);
-
- if(index===-1){
-  showMessage("गलत पासवर्ड।","#ff647c");
-  return;
- }
-
- if(isUsed(index)){
-  showMessage("यह पासवर्ड पहले इस्तेमाल हो चुका है।","#ff647c");
-  return;
- }
-
- if(section==="Yogesh"&&!bioVerified){
-  showMessage("Yogesh Videos के लिए Passkey सत्यापन जरूरी है।","#f7cc76");
-  return;
- }
-
- openVideo(index);
-}
-
-/* =========================
-   VIDEO OPEN
-========================= */
-
-function openVideo(index){
- if(isUsed(index)){
-  showMessage("पासवर्ड पहले ही इस्तेमाल हो चुका है।","#ff647c");
-  return;
- }
-
- currentIndex=index;
- playbackStarted=false;
- pendingUnlock=true;
-
- const token=++sessionToken;
- const number=index+1;
-
- const filename=section==="Dhola"
-  ?`Video${number}.mp4`
-  :`YogeshVideo${number}.mp4`;
-
- const url=REPO+filename;
-
- document.getElementById("contentPanel").classList.remove("hidden");
- document.getElementById("videoArea").classList.remove("hidden");
-
- document.getElementById("videoTitle").textContent=
-  section+" Video "+number;
-
- document.getElementById("sectionStatus").textContent=
-  section+" • Video "+number;
-
+function backHome(){
+ clearTimeout(loadingTimer);
  player.pause();
  player.removeAttribute("src");
  player.load();
-
- player.src=url;
- player.load();
-
- showMessage("वीडियो तैयार हो रहा है।","#72dfff");
-
- /* प्लेयर तभी पासवर्ड खर्च करेगा जब वास्तविक प्लेबैक शुरू हो */
- player.play().then(()=>{
-  if(token!==sessionToken||currentIndex!==index)return;
-  showMessage("वीडियो शुरू हो गया। पासवर्ड लॉक है।","#4ce6a1");
- }).catch(()=>{
-  if(token!==sessionToken)return;
-  showMessage("Play दबाएँ। सफल प्लेबैक शुरू होने पर पासवर्ड लॉक होगा।");
- });
+ sessionActive=false;
+ videoStarted=false;
+ hideAll();
+ homePanel.classList.remove("hidden");
 }
 
-/* वास्तविक प्लेबैक शुरू होते ही पासवर्ड खर्च */
-player.addEventListener("playing",()=>{
- if(currentIndex===null||playbackStarted)return;
+function unlockPassword(){
+ const entered=document.getElementById("passwordInput").value;
+ const msg=document.getElementById("lockMessage");
 
- playbackStarted=true;
- pendingUnlock=false;
-
- consumePassword(currentIndex);
-
- showMessage(
-  "वीडियो चल रहा है। यह पासवर्ड अब दोबारा इस्तेमाल नहीं होगा।",
-  "#4ce6a1"
- );
-});
-
-/* =========================
-   VIDEO END / LOCK
-========================= */
-
-player.addEventListener("ended",()=>{
- lockPlayer();
-});
-
-player.addEventListener("error",()=>{
- if(currentIndex!==null){
-  pendingUnlock=false;
-
-  showMessage(
-   "वीडियो लोड नहीं हुआ। GitHub फाइल नाम और अपलोड जाँचें।",
-   "#ff647c"
-  );
- }
-});
-
-function lockPlayer(){
- sessionToken++;
-
- player.pause();
- player.removeAttribute("src");
- player.load();
-
- currentIndex=null;
- playbackStarted=false;
- pendingUnlock=false;
- bioVerified=false;
-
- document.getElementById("videoArea").classList.add("hidden");
- document.getElementById("contentPanel").classList.add("hidden");
-
- passwordInput.value="";
-
- document.getElementById("bioStatus").textContent=
-  "YOGESH ACCESS LOCKED";
-
- showMessage("वीडियो सेशन लॉक कर दिया गया।");
-
- renderGrid();
-}
-
-function relockAll(){
- lockPlayer();
- section="Dhola";
- updateTabs();
- showMessage("सभी सेशन लॉक कर दिए गए।","#4ce6a1");
-}
-
-/* =========================
-   VIDEO SECTIONS
-========================= */
-
-function selectSection(next){
- if(next==="Yogesh"&&!bioVerified){
-  showMessage("पहले Passkey सत्यापन करें।","#f7cc76");
+ if(currentPasswordIndex>=PASSWORDS.length){
+  msg.textContent="All 50 passwords have been used.";
   return;
  }
 
- section=next;
- updateTabs();
+ if(entered!==PASSWORDS[currentPasswordIndex]){
+  msg.textContent="Incorrect password. Only the next password is accepted.";
+  return;
+ }
 
- document.getElementById("sectionStatus").textContent=
-  section+" Video Library";
+ sessionActive=true;
+ videoStarted=false;
+ currentSection="Dhola";
 
- document.getElementById("sectionInfo").textContent=
-  section==="Dhola"
-   ?"Dhola Videos सामान्य पासवर्ड से एक्सेस किए जा सकते हैं।"
-   :"Yogesh Videos के लिए वर्तमान डिवाइस Passkey सत्यापित हुआ है।";
-
- renderGrid();
+ hideAll();
+ libraryPanel.classList.remove("hidden");
+ document.getElementById("libraryTitle").textContent="Dhola Video Library";
+ renderVideos();
 }
 
-function updateTabs(){
- document.getElementById("dholaTab").classList.toggle(
-  "active",section==="Dhola"
- );
-
- document.getElementById("yogeshTab").classList.toggle(
-  "active",section==="Yogesh"
- );
-
- document.getElementById("yogeshTab").textContent=
-  bioVerified?"Yogesh Videos":"Yogesh Videos 🔒";
-}
-
-/* =========================
-   VIDEO GRID
-========================= */
-
-function renderGrid(){
+function renderVideos(){
  const grid=document.getElementById("videoGrid");
  grid.innerHTML="";
 
- const used=getUsed();
-
  for(let i=1;i<=50;i++){
-  const index=i-1;
+  const available=AVAILABLE_VIDEOS[currentSection].includes(i);
+
   const card=document.createElement("div");
-  card.className="video-card";
+  card.className="videoCard";
 
-  if(used.includes(index)){
-   card.classList.add("used");
-  }
-
-  const button=document.createElement("button");
-  button.type="button";
-
-  const title=document.createElement("b");
+  const title=document.createElement("h3");
   title.textContent="Video "+i;
 
-  const status=document.createElement("span");
+  const status=document.createElement("div");
+  status.className="status "+(available?"available":"unavailable");
+  status.textContent=available?"● AVAILABLE":"● UNAVAILABLE";
 
-  if(used.includes(index)){
-   status.textContent="Used";
-   status.className="unavailable";
-  }else{
-   status.textContent="Available";
-   status.className="available";
-  }
+  const btn=document.createElement("button");
+  btn.className="playBtn";
+  btn.textContent=available?"WATCH VIDEO":"NOT UPLOADED";
+  btn.disabled=!available||!sessionActive||videoStarted;
+  btn.onclick=()=>launchVideo(i);
 
-  button.appendChild(title);
-  button.appendChild(status);
-  card.appendChild(button);
-
-  /* वीडियो चुनने पर उसी नंबर का पासवर्ड माँगा जाए */
-  button.addEventListener("click",()=>{
-   if(used.includes(index)){
-    showMessage("यह वीडियो पासवर्ड पहले इस्तेमाल हो चुका है।","#ff647c");
-    return;
-   }
-
-   if(section==="Yogesh"&&!bioVerified){
-    showMessage("Yogesh सेक्शन लॉक है।","#f7cc76");
-    return;
-   }
-
-   passwordInput.focus();
-   passwordInput.placeholder="Video "+i+" का पासवर्ड डालें";
-   showMessage("Video "+i+" चुना गया। संबंधित पासवर्ड डालें।");
-  });
-
+  card.append(title,status,btn);
   grid.appendChild(card);
  }
-
- updateStats();
 }
 
-/* =========================
-   PASSKEY
-========================= */
+function launchVideo(number){
+ if(!sessionActive||videoStarted)return;
+ if(!AVAILABLE_VIDEOS[currentSection].includes(number))return;
 
-function bufferToBase64(buffer){
- return btoa(String.fromCharCode(...new Uint8Array(buffer)));
-}
+ hideAll();
+ loadingScreen.classList.remove("hidden");
 
-function base64ToBuffer(base64){
- return Uint8Array.from(atob(base64),c=>c.charCodeAt(0)).buffer;
-}
+ const bar=document.getElementById("progressBar");
+ const percent=document.getElementById("percent");
+ let progress=0;
 
-function randomBuffer(length=32){
- const arr=new Uint8Array(length);
- crypto.getRandomValues(arr);
- return arr;
-}
+ loadingTimer=setInterval(()=>{
+  progress+=100/30;
+  if(progress>100)progress=100;
+  bar.style.width=progress+"%";
+  percent.textContent=Math.floor(progress)+"%";
 
-function isPasskeySupported(){
- return !!(
-  window.PublicKeyCredential &&
-  navigator.credentials &&
-  window.isSecureContext
- );
-}
-
-/*
-  IMPORTANT:
-  Frontend-only Passkey registration and assertion.
-  Server-side signature verification is not implemented.
-*/
-
-async function registerPasskey(){
- if(!isPasskeySupported()){
-  showMessage(
-   "Passkey के लिए HTTPS और समर्थित ब्राउज़र जरूरी है।",
-   "#ff647c"
-  );
-  return;
- }
-
- try{
-  const options={
-   challenge:randomBuffer(),
-   rp:{
-    name:"DholaDhola",
-    id:location.hostname
-   },
-   user:{
-    id:randomBuffer(16),
-    name:"DholaDhola User",
-    displayName:"DholaDhola User"
-   },
-   pubKeyCredParams:[
-    {type:"public-key",alg:-7},
-    {type:"public-key",alg:-257}
-   ],
-   authenticatorSelection:{
-    authenticatorAttachment:"platform",
-    userVerification:"required",
-    residentKey:"preferred"
-   },
-   timeout:60000,
-   attestation:"none"
-  };
-
-  const credential=await navigator.credentials.create({
-   publicKey:options
-  });
-
-  if(!credential)throw new Error("No credential");
-
-  localStorage.setItem(
-   PASSKEY_KEY,
-   bufferToBase64(credential.rawId)
-  );
-
-  passkeyId=bufferToBase64(credential.rawId);
-
-  document.getElementById("bioStatus").textContent=
-   "PASSKEY REGISTERED";
-
-  showMessage(
-   "Passkey सेटअप सफल। अब Verify Device दबाएँ।",
-   "#4ce6a1"
-  );
-
- }catch(e){
-  showMessage(
-   "Passkey सेटअप रद्द हुआ या असफल रहा।",
-   "#ff647c"
-  );
- }
-}
-
-async function verifyPasskey(){
- if(!isPasskeySupported()){
-  showMessage(
-   "इस ब्राउज़र में Passkey सपोर्ट नहीं है।",
-   "#ff647c"
-  );
-  return;
- }
-
- try{
-  passkeyId=localStorage.getItem(PASSKEY_KEY);
-
-  if(!passkeyId){
-   showMessage("पहले Register Passkey करें।","#f7cc76");
-   return;
+  if(progress>=100){
+   clearInterval(loadingTimer);
+   loadingScreen.classList.add("hidden");
+   startVideo(number);
   }
-
-  const options={
-   challenge:randomBuffer(),
-   allowCredentials:[{
-    type:"public-key",
-    id:base64ToBuffer(passkeyId)
-   }],
-   userVerification:"required",
-   timeout:60000
-  };
-
-  const assertion=await navigator.credentials.get({
-   publicKey:options
-  });
-
-  if(!assertion)throw new Error("Assertion failed");
-
-  /*
-    Local UI gating only.
-    This assertion is not server-verified.
-  */
-
-  bioVerified=true;
-
-  document.getElementById("bioStatus").textContent=
-   "DEVICE PASSKEY VERIFIED";
-
-  document.getElementById("contentPanel").classList.remove("hidden");
-
-  selectSection("Yogesh");
-
-  showMessage(
-   "डिवाइस सत्यापन सफल। Yogesh Videos उपलब्ध हैं।",
-   "#4ce6a1"
-  );
-
- }catch(e){
-  bioVerified=false;
-
-  document.getElementById("bioStatus").textContent=
-   "YOGESH ACCESS LOCKED";
-
-  showMessage(
-   "Passkey सत्यापन रद्द हुआ या असफल रहा।",
-   "#ff647c"
-  );
- }
+ },100);
 }
 
-/* =========================
-   INITIALIZATION
-========================= */
+function startVideo(number){
+ hideAll();
+ playerPanel.classList.remove("hidden");
+ document.getElementById("playerTitle").textContent="Dhola Video "+number;
 
-/* Reload पर कोई पुराना वीडियो सेशन बहाल नहीं होगा */
-bioVerified=false;
-currentIndex=null;
-playbackStarted=false;
-pendingUnlock=false;
+ player.src=currentSection==="Dhola"
+  ?`https://raw.githubusercontent.com/yogeshjaatjaat4343-lgtm/DholaDhola/main/Video${number}.mp4`
+  :`https://raw.githubusercontent.com/yogeshjaatjaat4343-lgtm/DholaDhola/main/YogeshVideo${number}.mp4`;
 
-updateTabs();
-renderGrid();
-updateStats();
+ player.load();
 
+ player.onplaying=()=>{
+  if(!videoStarted){
+   videoStarted=true;
+   currentPasswordIndex++;
+  }
+ };
+
+ player.onended=()=>finishSession();
+
+ player.onerror=()=>{
+  alert("Video could not load. Check the file name and GitHub upload.");
+ };
+ player.play().catch(()=>{});
+}
+
+function finishSession(){
+ player.pause();
+ player.removeAttribute("src");
+ player.load();
+
+ sessionActive=false;
+ videoStarted=false;
+ hideAll();
+ lockPanel.classList.remove("hidden");
+
+ document.getElementById("passwordInput").value="";
+ document.getElementById("lockMessage").textContent=
+ "Video session ended. Enter password "+(currentPasswordIndex+1)+" of 50.";
+}
+
+document.getElementById("passwordInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlockPassword();
+});
 </script>
-
 </body>
 </html>
