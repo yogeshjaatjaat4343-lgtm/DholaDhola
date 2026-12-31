@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DholaDhola</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -73,6 +74,7 @@ video{width:100%;background:#000;border-radius:12px}
 @media(max-width:500px){.grid{grid-template-columns:1fr}header{font-size:25px}}
 </style>
 </head>
+
 <body>
 
 <header>DHOLADHOLA</header>
@@ -80,15 +82,13 @@ video{width:100%;background:#000;border-radius:12px}
 
 <div class="container">
 
-<!-- MAIN MENU -->
 <div id="homePanel" class="panel">
 <h2>Choose Access</h2>
 <button class="btn primary" onclick="openDhola()">DHOLA</button>
-<button class="btn" onclick="biometricUnavailable('Yogesh')">YOGESH</button>
+<button class="btn" onclick="biometricUnavailable()">YOGESH</button>
 <div class="message" id="homeMessage"></div>
 </div>
 
-<!-- PASSWORD SCREEN -->
 <div id="lockPanel" class="panel hidden">
 <h2>Dhola Access</h2>
 <p style="text-align:center;color:#9baecc">Enter the next sequential password</p>
@@ -98,67 +98,149 @@ video{width:100%;background:#000;border-radius:12px}
 <div class="message" id="lockMessage"></div>
 </div>
 
-<!-- VIDEO LIBRARY -->
 <div id="libraryPanel" class="panel hidden">
 <h2 id="libraryTitle">Video Library</h2>
-<p style="text-align:center;color:#9baecc">Choose any Available video</p>
+<p style="text-align:center;color:#9baecc">Choose an Available video</p>
 <div class="grid" id="videoGrid"></div>
 <button class="btn" onclick="backHome()">EXIT</button>
 </div>
 
-<!-- PLAYER -->
 <div id="playerPanel" class="panel hidden">
 <h2 id="playerTitle">Now Playing</h2>
 <video id="player" controls playsinline></video>
 <button class="btn" onclick="finishSession()">CLOSE VIDEO & LOCK</button>
 </div>
 
+<div id="errorPanel" class="panel hidden">
+<h2>Access Locked</h2>
+<div class="message" id="errorMessage"></div>
+<button class="btn" onclick="backHome()">BACK</button>
 </div>
 
-<!-- LOADING SCREEN -->
+</div>
+
 <div id="loadingScreen" class="hidden">
 <div class="loaderRing"></div>
 <div class="loadingTitle">Preparing Video...</div>
 <div class="progressOuter"><div class="progressInner" id="progressBar"></div></div>
 <div id="percent">0%</div>
-<div style="color:#7286a9;margin-top:15px">Secure Media Loading</div>
+<div style="color:#7286a9;margin-top:15px">Loading Media</div>
 </div>
 
 <div class="footer">DHOLADHOLA • PRIVATE MEDIA</div>
 
 <script>
-// =====================================================
-// MANUAL VIDEO AVAILABILITY
-// यहां सिर्फ अपलोड किए गए वीडियो नंबर डालें।
-// उदाहरण: [1,2,3] का अर्थ केवल Video 1,2,3 Available हैं।
-// =====================================================
+"use strict";
+
+// ==================================================
+// CONFIGURATION
+// अभी केवल Video 1 Available है।
+// भविष्य में अपलोड किए गए वीडियो नंबर यहां जोड़ें।
+// ==================================================
 
 const AVAILABLE_VIDEOS = {
- Dhola: [1,2,3],
- Yogesh: [1,2,3]
+ Dhola: [1],
+ Yogesh: [1]
 };
 
-// =====================================================
-// 50 SEQUENTIAL PASSWORDS
-// =====================================================
+// ==================================================
+// PASSWORDS
+// ==================================================
 
 const PASSWORDS = [
  "DholaDholaDhola@666",
- ...Array.from({length:49},(_,i)=>"DholaDhola@"+String(i+2).padStart(3,"0"))
+ ...Array.from({length:49},(_,i)=>
+ "DholaDhola@"+String(i+2).padStart(3,"0"))
 ];
+
+// ==================================================
+// PERSISTENT PASSWORD COUNTER
+// ==================================================
+
+const STORAGE_KEY = "DHOLADHOLA_PASSWORD_PROGRESS_V1";
 
 let currentPasswordIndex = 0;
 let sessionActive = false;
 let videoStarted = false;
 let currentSection = "Dhola";
 let loadingTimer = null;
+let sessionToken = 0;
+let storageReady = false;
 
 const homePanel = document.getElementById("homePanel");
 const lockPanel = document.getElementById("lockPanel");
 const libraryPanel = document.getElementById("libraryPanel");
 const playerPanel = document.getElementById("playerPanel");
 const loadingScreen = document.getElementById("loadingScreen");
+const errorPanel = document.getElementById("errorPanel");
 const player = document.getElementById("player");
+
+// ==================================================
+// LOAD SAVED PROGRESS
+// ==================================================
+
+function initializeStorage(){
+ try{
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if(saved === null){
+   localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    version:1,
+    nextPassword:0
+   }));
+   currentPasswordIndex=0;
+  }else{
+   const data=JSON.parse(saved);
+
+   if(data.version!==1 ||
+      !Number.isInteger(data.nextPassword) ||
+      data.nextPassword<0 ||
+      data.nextPassword>PASSWORDS.length){
+    throw new Error("Invalid saved progress");
+   }
+
+   currentPasswordIndex=data.nextPassword;
+  }
+
+  storageReady=true;
+ }catch(e){
+  storageReady=false;
+  hideAll();
+  errorPanel.classList.remove("hidden");
+  document.getElementById("errorMessage").textContent=
+   "Saved access data is unavailable or invalid. Access has been locked.";
+ }
+}
+
+// ==================================================
+// SAVE PROGRESS
+// ==================================================
+
+function saveProgress(nextIndex){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({
+   version:1,
+   nextPassword:nextIndex
+  }));
+
+  // Read back to verify that the browser stored it.
+  const check=JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+  if(check.nextPassword!==nextIndex){
+   throw new Error("Save verification failed");
+  }
+
+  currentPasswordIndex=nextIndex;
+  return true;
+ }catch(e){
+  storageReady=false;
+  return false;
+ }
+}
+
+// ==================================================
+// INTERFACE
+// ==================================================
 
 function hideAll(){
  homePanel.classList.add("hidden");
@@ -166,33 +248,57 @@ function hideAll(){
  libraryPanel.classList.add("hidden");
  playerPanel.classList.add("hidden");
  loadingScreen.classList.add("hidden");
+ errorPanel.classList.add("hidden");
 }
 
 function openDhola(){
+ if(!storageReady){
+  initializeStorage();
+  if(!storageReady)return;
+ }
+
  hideAll();
  lockPanel.classList.remove("hidden");
+
  document.getElementById("passwordInput").value="";
+
  document.getElementById("lockMessage").textContent=
- "Password "+(currentPasswordIndex+1)+" of 50";
+  currentPasswordIndex>=50
+  ?"All 50 passwords have been used."
+  :"Password "+(currentPasswordIndex+1)+" of 50";
 }
 
-function biometricUnavailable(section){
+function biometricUnavailable(){
  document.getElementById("homeMessage").textContent=
- section+" fingerprint / face authentication is currently unavailable.";
+  "Fingerprint / Face Authentication is currently unavailable.";
 }
 
 function backHome(){
- clearTimeout(loadingTimer);
+ sessionToken++;
+ clearInterval(loadingTimer);
+
  player.pause();
  player.removeAttribute("src");
  player.load();
+
  sessionActive=false;
  videoStarted=false;
+
  hideAll();
  homePanel.classList.remove("hidden");
 }
 
+// ==================================================
+// PASSWORD VERIFICATION
+// ==================================================
+
 function unlockPassword(){
+ if(!storageReady){
+  document.getElementById("lockMessage").textContent=
+   "Persistent storage unavailable. Access denied.";
+  return;
+ }
+
  const entered=document.getElementById("passwordInput").value;
  const msg=document.getElementById("lockMessage");
 
@@ -206,15 +312,31 @@ function unlockPassword(){
   return;
  }
 
+ // Consume the password immediately.
+ // Refresh/closing the tab will not restore it.
+ const nextIndex=currentPasswordIndex+1;
+
+ if(!saveProgress(nextIndex)){
+  msg.textContent="Unable to save password progress. Access denied.";
+  return;
+ }
+
  sessionActive=true;
  videoStarted=false;
  currentSection="Dhola";
 
  hideAll();
  libraryPanel.classList.remove("hidden");
- document.getElementById("libraryTitle").textContent="Dhola Video Library";
+
+ document.getElementById("libraryTitle").textContent=
+  "Dhola Video Library";
+
  renderVideos();
 }
+
+// ==================================================
+// VIDEO LIST
+// ==================================================
 
 function renderVideos(){
  const grid=document.getElementById("videoGrid");
@@ -236,7 +358,9 @@ function renderVideos(){
   const btn=document.createElement("button");
   btn.className="playBtn";
   btn.textContent=available?"WATCH VIDEO":"NOT UPLOADED";
+
   btn.disabled=!available||!sessionActive||videoStarted;
+
   btn.onclick=()=>launchVideo(i);
 
   card.append(title,status,btn);
@@ -244,75 +368,122 @@ function renderVideos(){
  }
 }
 
+// ==================================================
+// 3 SECOND LOADING SCREEN
+// ==================================================
+
 function launchVideo(number){
  if(!sessionActive||videoStarted)return;
  if(!AVAILABLE_VIDEOS[currentSection].includes(number))return;
+
+ videoStarted=true;
+
+ const myToken=++sessionToken;
 
  hideAll();
  loadingScreen.classList.remove("hidden");
 
  const bar=document.getElementById("progressBar");
  const percent=document.getElementById("percent");
+
+ bar.style.width="0%";
+ percent.textContent="0%";
+
  let progress=0;
 
  loadingTimer=setInterval(()=>{
+  if(myToken!==sessionToken){
+   clearInterval(loadingTimer);
+   return;
+  }
+
   progress+=100/30;
+
   if(progress>100)progress=100;
+
   bar.style.width=progress+"%";
   percent.textContent=Math.floor(progress)+"%";
 
   if(progress>=100){
    clearInterval(loadingTimer);
+
+   if(myToken!==sessionToken)return;
+
    loadingScreen.classList.add("hidden");
    startVideo(number);
   }
  },100);
 }
 
+// ==================================================
+// PLAYER
+// ==================================================
+
 function startVideo(number){
+ if(!sessionActive)return;
+
  hideAll();
  playerPanel.classList.remove("hidden");
- document.getElementById("playerTitle").textContent="Dhola Video "+number;
 
- player.src=currentSection==="Dhola"
-  ?`https://raw.githubusercontent.com/yogeshjaatjaat4343-lgtm/DholaDhola/main/Video${number}.mp4`
-  :`https://raw.githubusercontent.com/yogeshjaatjaat4343-lgtm/DholaDhola/main/YogeshVideo${number}.mp4`;
+ document.getElementById("playerTitle").textContent=
+  "Dhola Video "+number;
+
+ player.src=
+  "https://raw.githubusercontent.com/yogeshjaatjaat4343-lgtm/DholaDhola/main/Video"+
+  number+".mp4";
 
  player.load();
-
- player.onplaying=()=>{
-  if(!videoStarted){
-   videoStarted=true;
-   currentPasswordIndex++;
-  }
- };
 
  player.onended=()=>finishSession();
 
  player.onerror=()=>{
-  alert("Video could not load. Check the file name and GitHub upload.");
+  alert("Video could not load. Check the GitHub file name and upload.");
  };
- player.play().catch(()=>{});
+
+ player.play().catch(()=>{
+  // User can press the normal Play control.
+ });
 }
 
+// ==================================================
+// END SESSION AND LOCK
+// ==================================================
+
 function finishSession(){
+ sessionToken++;
+ clearInterval(loadingTimer);
+
  player.pause();
  player.removeAttribute("src");
  player.load();
 
  sessionActive=false;
  videoStarted=false;
+
  hideAll();
  lockPanel.classList.remove("hidden");
 
  document.getElementById("passwordInput").value="";
+
  document.getElementById("lockMessage").textContent=
- "Video session ended. Enter password "+(currentPasswordIndex+1)+" of 50.";
+  currentPasswordIndex>=50
+  ?"All 50 passwords have been used."
+  :"Video session ended. Enter password "+
+   (currentPasswordIndex+1)+" of 50.";
 }
 
-document.getElementById("passwordInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")unlockPassword();
-});
+document.getElementById("passwordInput").addEventListener(
+ "keydown",e=>{
+  if(e.key==="Enter")unlockPassword();
+ }
+);
+
+// ==================================================
+// START
+// ==================================================
+
+initializeStorage();
+
 </script>
 </body>
 </html>
